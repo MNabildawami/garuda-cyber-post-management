@@ -1,0 +1,15 @@
+# Root-level environment files
+/.env
+/.env.*
+!/.env.example
+
+# Root-level dependencies and build output
+/node_modules/
+/vendor/
+/dist/
+/coverage/
+
+# Logs and operating system files
+*.log
+.DS_Store
+Thumbs.db
