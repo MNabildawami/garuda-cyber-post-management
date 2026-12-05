@@ -247,6 +247,26 @@ Run database migrations:
 php artisan migrate
 ```
 
+Seed the demo accounts and sample posts:
+
+```bash
+php artisan db:seed
+```
+
+This creates three demo accounts and twelve sample posts. The demo seeder is restricted to the local/testing application environment and the garuda_posts database.
+
+#### Demo Accounts (Local Development)
+
+| Name | Email |
+|---|---|
+| Andi Pratama | andi.pratama@example.test |
+| Siti Rahmawati | siti.rahmawati@example.test |
+| Bima Saputra | bima.saputra@example.test |
+
+Password for all three demo accounts: GarudaDemo#2026
+
+These are sample-only credentials and must not be used in production.
+
 ### 4. Start Laravel Backend
 
 Run the Laravel development server:

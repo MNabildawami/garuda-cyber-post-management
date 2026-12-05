@@ -82,6 +82,24 @@ Run the migrations:
 php artisan migrate
 ```
 
+Seed local demo accounts and sample posts:
+
+```bash
+php artisan db:seed
+```
+
+#### Demo Accounts (Local Development)
+
+| Name | Email |
+|---|---|
+| Andi Pratama | andi.pratama@example.test |
+| Siti Rahmawati | siti.rahmawati@example.test |
+| Bima Saputra | bima.saputra@example.test |
+
+Password for all three demo accounts: GarudaDemo#2026
+
+These are sample-only credentials and must not be used in production.
+
 ### 4. Start the API server
 
 ```bash
