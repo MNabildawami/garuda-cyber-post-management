@@ -371,7 +371,7 @@ export default function Home() {
           </div>
 
           {isAuthenticated && pagination && pagination.total > 0 && (
-            <div className="flex flex-col justify-between gap-4 border-t border-base-300 px-5 py-4 sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-4 border-t border-base-300 px-5 py-4 lg:flex-row lg:items-center lg:justify-between">
               <div className="flex flex-wrap items-center gap-3 text-sm text-base-content/60">
                 <span>
                   Menampilkan {pagination.from}–{pagination.to} dari{" "}
@@ -388,12 +388,12 @@ export default function Home() {
                   }}
                   aria-label="Jumlah postingan per halaman"
                 >
-                  <option value="5">5 / halaman</option>
-                  <option value="10">10 / halaman</option>
+                  <option value="5">5 / page</option>
+                  <option value="10">10 / page</option>
                 </select>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 lg:justify-end">
                 <button
                   type="button"
                   className="btn btn-outline btn-sm"
@@ -407,7 +407,7 @@ export default function Home() {
                   Sebelumnya
                 </button>
 
-                <span className="text-sm tabular-nums">
+                <span className="whitespace-nowrap text-sm tabular-nums">
                   {pagination.current_page} / {pagination.last_page}
                 </span>
 
