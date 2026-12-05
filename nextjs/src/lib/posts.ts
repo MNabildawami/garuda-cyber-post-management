@@ -11,7 +11,6 @@ import type {
   UpdatePostResponse,
 } from "@/types/post";
 
-// Mengambil daftar postingan dengan pagination.
 export async function getPosts(
   page: number = 1,
   perPage: 5 | 10 = 10
@@ -30,7 +29,6 @@ export async function getPosts(
   );
 }
 
-// Mengambil detail satu postingan berdasarkan ID.
 export async function getPost(
   postId: number
 ): Promise<PostDetailResponse> {
@@ -43,7 +41,6 @@ export async function getPost(
   );
 }
 
-// Membuat postingan baru.
 export async function createPost(
   payload: CreatePostPayload
 ): Promise<CreatePostResponse> {
@@ -57,7 +54,6 @@ export async function createPost(
   );
 }
 
-// Mengubah postingan milik pengguna yang sedang login.
 export async function updatePost(
   postId: number,
   payload: UpdatePostPayload
@@ -72,7 +68,6 @@ export async function updatePost(
   );
 }
 
-// Menghapus postingan milik pengguna yang sedang login.
 export async function deletePost(
   postId: number
 ): Promise<DeletePostResponse> {

@@ -104,7 +104,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
     };
   }, [refreshUser]);
 
-  // Registrasi pengguna baru.
   const register = useCallback(
     async (payload: RegisterPayload): Promise<RegisterResponse> => {
       return apiRequest<RegisterResponse>("/register", {
@@ -115,7 +114,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
     []
   );
 
-  // Login dan penyimpanan token.
   const login = useCallback(
     async (payload: LoginPayload): Promise<LoginResponse> => {
       const response = await apiRequest<LoginResponse>("/login", {
@@ -176,7 +174,6 @@ export function AuthProvider({ children }: AuthProviderProps) {
   );
 }
 
-// Hook untuk menggunakan Auth Provider dari Client Component.
 export function useAuth(): AuthContextValue {
   const context = useContext(AuthContext);
 

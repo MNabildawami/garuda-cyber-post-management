@@ -19,7 +19,6 @@ export class ApiRequestError extends Error {
   }
 }
 
-// Membaca token dari sessionStorage.
 export function getAuthToken(): string | null {
   if (typeof window === "undefined") {
     return null;
@@ -28,7 +27,6 @@ export function getAuthToken(): string | null {
   return window.sessionStorage.getItem(AUTH_TOKEN_KEY);
 }
 
-// Menyimpan token setelah login berhasil.
 export function saveAuthToken(token: string): void {
   if (typeof window === "undefined") {
     return;
@@ -37,7 +35,6 @@ export function saveAuthToken(token: string): void {
   window.sessionStorage.setItem(AUTH_TOKEN_KEY, token);
 }
 
-// Menghapus token setelah logout.
 export function clearAuthToken(): void {
   if (typeof window === "undefined") {
     return;
@@ -46,7 +43,6 @@ export function clearAuthToken(): void {
   window.sessionStorage.removeItem(AUTH_TOKEN_KEY);
 }
 
-// Fungsi request terpusat untuk Laravel REST API.
 export async function apiRequest<T>(
   path: string,
   init: RequestInit = {},

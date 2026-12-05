@@ -88,7 +88,6 @@ export default function Home() {
     try {
       await logout();
 
-      // Pembersihan state dilakukan setelah aksi Logout berhasil.
       setPosts([]);
       setPagination(null);
       setCurrentPage(1);

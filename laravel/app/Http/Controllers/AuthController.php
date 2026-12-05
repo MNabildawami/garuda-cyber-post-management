@@ -64,15 +64,15 @@ class AuthController extends Controller
         ], 200);
     }
 
-/**
- * Revoke the current access token.
- */
-public function logout(Request $request): JsonResponse
-{
-    $request->user()->currentAccessToken()->delete();
+    /**
+     * Revoke the current access token.
+     */
+    public function logout(Request $request): JsonResponse
+    {
+        $request->user()->currentAccessToken()->delete();
 
-    return response()->json([
-        'message' => 'Logout successful',
-    ], 200);
-}
+        return response()->json([
+            'message' => 'Logout successful',
+        ], 200);
+    }
 }
