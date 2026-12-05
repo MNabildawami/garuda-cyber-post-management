@@ -453,11 +453,11 @@ Feature Test dijalankan dengan:
 php artisan test
 ```
 
-Hasil pengujian terakhir:
+Hasil regression test backend terbaru pada Gelombang 2 (5 Desember 2026):
 
 ```text
 Tests: 19 passed (80 assertions)
-Duration: 1.11s
+Duration: 1.39s
 ```
 
 Cakupan pengujian:
@@ -484,7 +484,7 @@ Automated testing menggunakan SQLite in-memory sesuai konfigurasi PHPUnit.
 
 **Current Status: FROZEN**
 
-API contract akan ditetapkan menjadi `FROZEN` setelah:
+Status `FROZEN` berlaku untuk kontrak API pada versi submission ini. Apabila perubahan kontrak diusulkan, pemeriksaan berikut harus dilakukan kembali:
 
 - Dokumentasi endpoint dan response diperiksa.
 

@@ -4,33 +4,30 @@ Aplikasi Post Management yang dikembangkan sebagai bagian dari Technical Test Pr
 
 Proyek ini menggunakan Laravel sebagai backend REST API dan Next.js App Router sebagai frontend. Aplikasi menyediakan autentikasi berbasis token, pengelolaan Post (CRUD), pembatasan akses berdasarkan kepemilikan Post, serta server-side pagination.
 
+Panduan setup frontend tersedia di [nextjs/README.md](./nextjs/README.md), sedangkan dokumentasi endpoint dan format respons tersedia di [API_CONTRACT.md](./API_CONTRACT.md).
+
 ## Technology Stack
+
+The versions below describe the development and test environment used for this submission.
 
 ### Backend
 
-- PHP 8.3+
-
-- Laravel 13
-
-- Laravel Sanctum
-
-- MySQL
-
+- PHP 8.4.14
+- Composer 2.9.1
+- Laravel 13.45.0
+- Laravel Sanctum 4.5.0
+- MySQL 8.4.3
 - PHPUnit
 
 ### Frontend
 
-- Node.js
-
-- Next.js 16 (App Router)
-
-- React 19
-
-- TypeScript
-
-- Tailwind CSS 4
-
-- DaisyUI 5
+- Node.js 26.14.0
+- npm 11.21.3
+- Next.js 16.5.0 (App Router)
+- React 19.3.1
+- TypeScript 5.9.3
+- Tailwind CSS 4.3.3
+- DaisyUI 5.8.3
 
 ## Main Features
 
@@ -277,7 +274,7 @@ cd nextjs
 Install JavaScript dependencies:
 
 ```bash
-npm install
+npm ci
 ```
 
 Create the frontend environment file:
@@ -393,11 +390,12 @@ The backend feature tests cover:
 
 - Server-side pagination.
 
-The latest recorded test result:
+Latest backend regression result recorded during Gelombang 2 (5 December 2026):
 
 ```text
 19 tests passed
 80 assertions
+Duration: 1.39s
 ```
 
 The PHPUnit test configuration uses an SQLite in-memory database.
@@ -424,6 +422,19 @@ Create a production build:
 npm run build
 ```
 
+## Manual Integration and Responsive QA
+
+Manual checks were performed with the Laravel API and Next.js frontend running locally:
+
+- Registration and login using a dedicated test account.
+- Reading posts, creating a post, updating it, and deleting it as the owner.
+- A second account could read another user's post, while Edit and Delete actions were hidden in the frontend.
+- Browser pagination was checked with 5 posts per page and page navigation.
+- Responsive visual checks covered the dashboard, post detail, create, edit, login, and registration pages at a 393 x 852 px viewport.
+- Chrome Incognito DevTools Console showed no application errors or warnings during the responsive checks.
+
+Backend Feature Tests independently verify that cross-owner update and delete requests return HTTP 403.
+
 ## Technical Decisions
 
 1. **Separated frontend and backend:** Laravel handles API, business logic, authentication, and database operations. Next.js handles the user interface and communicates with Laravel through HTTP requests.
@@ -447,6 +458,10 @@ npm run build
 - Use `.env.example` as the environment configuration template.
 
 - Protected API endpoints require a valid Sanctum token.
+
+- The frontend currently stores the Bearer token in browser `sessionStorage` for the active browser session.
+
+- Because `sessionStorage` is accessible to JavaScript running on the same origin, a Cross-Site Scripting (XSS) vulnerability could expose the token. This is a documented trade-off in the current test implementation and should be reviewed before production deployment.
 
 - The backend independently enforces Post ownership for update and delete operations.
 
